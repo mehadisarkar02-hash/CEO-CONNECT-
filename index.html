@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#02070b">
+<title>FESA Connect V12 — Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div>
+
+  <section class="screen boot active" id="boot">
+    <div class="core"><i></i><i></i><i></i><b>F</b></div>
+    <h1>FESA CONNECT</h1><h2>V12 NEXUS</h2>
+    <p id="bootText">INITIALIZING PRIVATE SESSION...</p>
+    <div class="progress"><span id="progress"></span></div>
+    <small>PRIVATE • LOCAL • CONNECTED</small>
+  </section>
+
+  <section class="screen welcome" id="welcome">
+    <div class="welcome-logo">F</div>
+    <p class="eyebrow">WELCOME TO</p><h1>FESA CONNECT</h1>
+    <p>Your Private Communication Space<br>Direct with MD Mehadi Sarkar</p>
+    <div class="feature-grid">
+      <div>♢<b>Private</b><small>Local session</small></div>
+      <div>⚙<b>Intelligent</b><small>Smart experience</small></div>
+      <div>♧<b>Secure</b><small>Privacy tools</small></div>
+    </div>
+    <input id="name" placeholder="Enter Your Name" autocomplete="off">
+    <button class="primary" id="startBtn">START PRIVATE CHAT</button>
+    <small>🔒 Your conversation history stays on this device.</small>
+  </section>
+
+  <section class="screen chat-screen" id="chatScreen">
+    <header>
+      <button class="icon" id="backBtn">‹</button>
+      <div class="avatar">F</div>
+      <div class="identity"><b>MD MEHADI SARKAR</b><span>● Online</span></div>
+      <button class="icon">⌕</button><button class="icon" id="profileBtn">⋮</button>
+    </header>
+    <div class="secure">🔒 PRIVATE CONNECTION ACTIVE</div>
+    <main id="chat">
+      <div class="day">Today</div>
+      <article class="msg ceo">
+        <div class="who">MD MEHADI SARKAR</div>
+        <div class="bubble">Assalamu Alaikum Mehadi 😊<br>How are you today?<footer>10:30 PM</footer></div>
+      </article>
+      <article class="msg me">
+        <div class="bubble">Wa Alaikum Assalam Sir 🤝<br>I am doing great Alhamdulillah.<footer>10:31 PM <em>✓✓</em></footer></div>
+      </article>
+      <article class="msg ceo reaction-target">
+        <div class="who">MD MEHADI SARKAR</div>
+        <div class="bubble">Great to hear that! Keep focusing on your goals. FESA is with you always. 🚀<footer>10:32 PM</footer></div>
+        <div class="reaction-mini">❤️ 1</div>
+      </article>
+      <article class="voice">
+        <button>▶</button><div class="wave"></div><span>0:18</span>
+      </article>
+      <div class="typing" id="typing"><i></i><i></i><i></i></div>
+    </main>
+    <div class="reply" id="replyBox"><div><b>Replying to MD MEHADI SARKAR</b><span id="replyText"></span></div><button id="closeReply">×</button></div>
+    <footer class="composer">
+      <button class="round" id="attachBtn">＋</button>
+      <textarea id="message" rows="1" placeholder="Type a message..."></textarea>
+      <button class="round">☺</button><button class="send" id="sendBtn">➤</button>
+    </footer>
+  </section>
+
+  <div class="modal" id="attachModal"><div class="sheet">
+    <div class="handle"></div><h3>ATTACH</h3>
+    <div class="attach-grid">
+      <button data-action="gallery">▣<span>Gallery</span></button><button>▧<span>Camera</span></button><button>▤<span>File</span></button>
+      <button id="voiceBtn">♩<span>Voice</span></button><button>⌖<span>Location</span></button><button>♙<span>Contact</span></button>
+      <button>▥<span>Document</span></button><button>▦<span>Poll</span></button><button>•••<span>More</span></button>
+    </div>
+  </div></div>
+
+  <div class="modal" id="reactionModal"><div class="reaction-bar">
+    <button>❤️</button><button>👍</button><button>🔥</button><button>😂</button><button>😮</button><button>😢</button>
+  </div></div>
+
+  <section class="panel-screen" id="voiceScreen">
+    <div class="panel-head"><button data-close="voiceScreen">×</button><b>VOICE RECORDER</b><button>▣</button></div>
+    <div class="timer" id="timer">0:00</div><div class="big-wave" id="bigWave"></div>
+    <p>⌃<br>Slide up to lock recording</p>
+    <div class="voice-actions"><button>🗑</button><button class="mic" id="micBtn">🎙</button><button>➤</button></div>
+  </section>
+
+  <section class="panel-screen" id="galleryScreen">
+    <div class="panel-head"><button data-close="galleryScreen">×</button><b>IMAGE GALLERY</b><span>1 of 9</span></div>
+    <div class="gallery">
+      <div class="thumb t1"></div><div class="thumb t2"></div><div class="thumb t3"></div>
+      <div class="thumb t4"></div><div class="thumb t5"></div><div class="thumb more">+3</div>
+    </div>
+    <div class="hero-photo"><button>×</button><span>Beautiful Sunset 🌄</span></div>
+  </section>
+
+  <section class="panel-screen" id="profileScreen">
+    <div class="panel-head"><button data-close="profileScreen">‹</button><b>CEO COMMAND PROFILE</b><button>⋮</button></div>
+    <div class="profile-card"><div class="profile-photo">M</div><h2>MD MEHADI SARKAR</h2><p>Founder & CEO, FESA</p><span>● Online</span><blockquote>“Building Future, Connecting People.”</blockquote></div>
+    <div class="profile-actions"><button>▣<span>Message</span></button><button>♧<span>Audio Call</span></button><button>▣<span>Video Call</span></button></div>
+    <div class="info-list"><div>♙ <span>About<small>FESA Founder | Entrepreneur | Visionary</small></span></div><div>♢ <span>Connection ID<small>FESA-12-NEXUS-7X9A</small></span></div><div>♧ <span>Member Since<small>June 2024</small></span></div></div>
+  </section>
+
+  <section class="panel-screen" id="settingsScreen">
+    <div class="panel-head"><button data-close="settingsScreen">‹</button><b>SETTINGS</b><span></span></div>
+    <div class="settings-list">
+      <button id="lockBtn">♢ <span>Privacy & Security</span><b>›</b></button>
+      <button id="disappearBtn">◷ <span>Disappearing Messages</span><small>7 Days</small><b>›</b></button>
+      <button>▧ <span>Chat Wallpaper</span><b>›</b></button>
+      <button id="themeBtn">▣ <span>Theme</span><small>Cyan</small><b>›</b></button>
+      <button>🔊 <span>Sounds & Notifications</span><b>›</b></button>
+      <button>▤ <span>Data & Storage</span><b>›</b></button>
+      <button id="searchBtn">⌕ <span>Search Chat</span><b>›</b></button>
+      <button id="timelineBtn">♧ <span>Activity Timeline</span><b>›</b></button>
+      <button id="commandBtn">◇ <span>NEXUS Command</span><b>›</b></button>
+      <button id="clearBtn">🗑 <span>Clear Conversation</span><b>›</b></button>
+    </div>
+  </section>
+
+  <section class="panel-screen lock" id="lockScreen">
+    <div class="lock-core">🔒</div><h2>PRIVACY LOCK</h2><p>Enter PIN to unlock</p>
+    <div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad"></div><button class="link">Forgot PIN?</button>
+  </section>
+
+  <section class="panel-screen" id="themeScreen">
+    <div class="panel-head"><button data-close="themeScreen">‹</button><b>THEME STUDIO</b><span></span></div>
+    <h2 class="section-title">Choose Your Theme</h2>
+    <div class="themes">
+      <button data-theme="cyan" class="active">Cyan<small>Active</small></button><button data-theme="purple">Purple</button>
+      <button data-theme="crimson">Crimson</button><button data-theme="emerald">Emerald</button>
+      <button data-theme="gold">Gold</button><button data-theme="oled">OLED</button>
+    </div>
+    <button class="wallpaper">▧ <span>Custom Wallpaper<small>Set custom background</small></span>›</button>
+  </section>
+
+  <section class="panel-screen" id="searchScreen">
+    <div class="searchbar"><button data-close="searchScreen">‹</button><input id="searchInput" placeholder="Search chat"><button>Cancel</button></div>
+    <p class="result-count" id="resultCount">0 results found</p><div id="results" class="results"></div>
+  </section>
+
+  <section class="panel-screen" id="timelineScreen">
+    <div class="panel-head"><button data-close="timelineScreen">‹</button><b>ACTIVITY TIMELINE</b><span></span></div>
+    <div class="timeline"><div>♧<span>Session Started<small>10:20 PM</small></span></div><div>🔒<span>MD MEHADI SARKAR Online<small>10:30 PM</small></span></div><div>▧<span>You sent a photo<small>10:40 PM</small></span></div><div>◷<span>Disappearing messages on<small>10:41 PM</small></span></div><div>♢<span>Privacy lock enabled<small>10:45 PM</small></span></div></div>
+  </section>
+
+  <section class="panel-screen center-panel" id="disappearScreen">
+    <div class="panel-head"><button data-close="disappearScreen">‹</button><b>DISAPPEARING MESSAGES</b><span></span></div>
+    <div class="count-ring">7</div><p>Messages will disappear in</p><h2>7 Days</h2><button class="primary">CHANGE TIMER</button>
+  </section>
+
+  <section class="panel-screen" id="commandScreen">
+    <div class="panel-head"><button data-close="commandScreen">‹</button><b>NEXUS COMMAND</b><span></span></div>
+    <div class="command-input">/</div>
+    <div class="commands"><button data-cmd="/clear"><b>/clear</b><span>Clear conversation</span></button><button data-cmd="/lock"><b>/lock</b><span>Lock conversation</span></button><button data-cmd="/theme"><b>/theme</b><span>Change theme</span></button><button data-cmd="/status"><b>/status</b><span>Connection status</span></button><button data-cmd="/export"><b>/export</b><span>Export chat</span></button></div>
+    <div class="nexus-mark">◇<h2>NEXUS COMMAND</h2><p>Type a command to perform action instantly.</p></div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
